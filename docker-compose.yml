@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: ./backend
+    container_name: readingnotes-backend
+    env_file: ./backend/.env
+    volumes:
+      - ./backend/prisma:/app/prisma
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: readingnotes-frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    restart: unless-stopped
